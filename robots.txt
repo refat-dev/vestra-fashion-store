@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /checkout
+Disallow: /order/
+
+Sitemap: https://refat-dev.github.io/vestra-fashion-store/sitemap.xml
