@@ -2,8 +2,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import GarmentArt from "@/components/GarmentArt";
 import { team } from "@/lib/content";
+import Photo from "@/components/Photo";
+import { sitePhotos, teamPhotos } from "@/lib/images";
 
 export const metadata: Metadata = { title: "About us", description: "Vestra is an Amsterdam fashion studio making responsible, long-lasting clothing for women, men and kids." };
 
@@ -13,7 +14,7 @@ export default function AboutPage() {
       <PageHero title="Clothes made to be lived in" crumbs={[{ label: "About" }]} tint="#FFE08A" intro="Founded in 2019 in Amsterdam, Vestra designs fewer, better pieces — and stands behind every one of them." />
       <section className="container grid items-center gap-12 py-16 lg:grid-cols-2">
         <div data-clip className="relative aspect-square overflow-hidden rounded-5xl bg-lilac">
-          <GarmentArt kind="coat" color="#A68A64" tint="#FFC21A" className="absolute inset-[10%]" data-parallax="0.1" />
+          <Photo img={sitePhotos.about} w={800} ratio={1} className="absolute inset-0 scale-110" data-parallax="0.1" />
         </div>
         <div>
           <p className="eyebrow opacity-60" data-reveal>Our story</p>
@@ -42,9 +43,8 @@ export default function AboutPage() {
         <div className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4" data-reveal="stagger">
           {team.map((m) => (
             <figure key={m.name} className="group">
-              <div className="relative grid aspect-[3/4] place-items-center overflow-hidden rounded-4xl" style={{ background: m.tint }}>
-                {/* Monogram avatar (original placeholder art) */}
-                <span className="font-display text-6xl font-bold text-ink/80 transition-transform duration-700 group-hover:scale-125">{m.name.split(" ").map((x) => x[0]).join("")}</span>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-4xl" style={{ background: m.tint }}>
+                <Photo img={teamPhotos[m.name]} w={400} ratio={1.33} sizes="(max-width: 1024px) 50vw, 25vw" className="grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
               </div>
               <figcaption className="mt-3"><b>{m.name}</b><span className="block text-sm opacity-70">{m.role}</span></figcaption>
             </figure>

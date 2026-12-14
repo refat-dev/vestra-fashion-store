@@ -8,10 +8,11 @@ import Link from "next/link";
 import HeroSlider from "@/components/home/HeroSlider";
 import ProductTabs from "@/components/home/ProductTabs";
 import CategoryTrack from "@/components/home/CategoryTrack";
-import GarmentArt from "@/components/GarmentArt";
 import { marqueeWords, products, money } from "@/lib/catalog";
 import { posts, formatDate } from "@/lib/content";
 import { IconArrowUpRight, IconReturn, IconShield, IconTruck, IconChat } from "@/components/Icons";
+import Photo from "@/components/Photo";
+import { productPhotos, sitePhotos } from "@/lib/images";
 
 export default function HomePage() {
   const saving = products.filter((p) => p.oldPrice).slice(0, 4);
@@ -28,7 +29,7 @@ export default function HomePage() {
       {/* Wardrobe collection block */}
       <section className="container grid gap-8 py-24 lg:grid-cols-12" aria-labelledby="wardrobe-title">
         <Link href="/shop?category=Women" data-clip className="group relative block aspect-[4/3] overflow-hidden rounded-5xl bg-blush lg:col-span-5 lg:aspect-auto lg:min-h-[460px]">
-          <GarmentArt kind="jacket" color="#B5838D" tint="#FFC21A" className="absolute inset-[10%] transition-transform duration-700 group-hover:scale-105" data-parallax="0.08" />
+          <Photo img={sitePhotos.women} w={800} ratio={1} className="absolute inset-0 scale-110 transition-transform duration-700 group-hover:scale-[1.15]" data-parallax="0.08" />
           <span className="absolute bottom-6 left-6 rounded-xl bg-white px-6 py-3 font-display font-bold text-ink">Women collection</span>
         </Link>
         <div className="flex flex-col justify-between gap-10 lg:col-span-7">
@@ -39,11 +40,11 @@ export default function HomePage() {
           <p className="max-w-xl opacity-70" data-reveal>Thoughtfully designed staples in organic and recycled fabrics — built to be worn on repeat, mixed freely and loved for years, not weeks.</p>
           <div className="grid grid-cols-2 gap-6" data-reveal="stagger">
             <Link href="/shop?category=Kids" className="group relative block aspect-[4/3] overflow-hidden rounded-4xl bg-sky">
-              <GarmentArt kind="tee" color="#FFAFCC" decorated={false} className="absolute inset-[12%] transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110" />
+              <Photo img={sitePhotos.kids} w={500} ratio={0.75} sizes="(max-width: 1024px) 50vw, 30vw" className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" />
               <span className="absolute bottom-4 left-4 rounded-lg bg-white/90 px-4 py-2 text-sm font-medium text-ink">Kids fashion</span>
             </Link>
             <Link href="/shop?category=Men" className="group relative block aspect-[4/3] overflow-hidden rounded-4xl bg-sage">
-              <GarmentArt kind="shirt" color="#457B9D" decorated={false} className="absolute inset-[12%] transition-transform duration-700 group-hover:rotate-6 group-hover:scale-110" />
+              <Photo img={sitePhotos.men} w={500} ratio={0.75} sizes="(max-width: 1024px) 50vw, 30vw" className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" />
               <span className="absolute bottom-4 left-4 rounded-lg bg-white/90 px-4 py-2 text-sm font-medium text-ink">Men essentials</span>
             </Link>
           </div>
@@ -67,8 +68,8 @@ export default function HomePage() {
       {/* Promo banners */}
       <section className="container grid gap-6 md:grid-cols-2" aria-label="Promotions">
         {[
-          { eyebrow: "Sale up to 50% off", title: "Summer 2027", bg: "#F6C7D0", kind: "dress" as const, color: "#2A9D8F", href: "/shop?sale=1" },
-          { eyebrow: "Just landed", title: "New Season Edit", bg: "#FFC21A", kind: "coat" as const, color: "#3A3A3A", href: "/shop" },
+          { eyebrow: "Sale up to 50% off", title: "Summer 2027", bg: "#F6C7D0", photo: sitePhotos.summer, href: "/shop?sale=1" },
+          { eyebrow: "Just landed", title: "New Season Edit", bg: "#FFC21A", photo: sitePhotos.newSeason, href: "/shop" },
         ].map((b) => (
           <Link key={b.title} href={b.href} data-clip className="group relative flex min-h-[320px] items-center overflow-hidden rounded-5xl p-10" style={{ background: b.bg }}>
             <div className="relative z-10 max-w-[55%] text-ink">
@@ -76,7 +77,7 @@ export default function HomePage() {
               <h3 className="h-display mt-3 text-4xl md:text-5xl">{b.title}</h3>
               <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2 text-sm font-bold transition group-hover:bg-ink group-hover:text-white">Collect now <IconArrowUpRight width={16} /></span>
             </div>
-            <GarmentArt kind={b.kind} color={b.color} tint="#ffffff" className="absolute -right-6 bottom-0 h-[95%] w-1/2 transition-transform duration-700 group-hover:-translate-y-3 group-hover:rotate-3" />
+            <div className="absolute inset-y-0 right-0 w-[45%] overflow-hidden"><Photo img={b.photo} w={500} ratio={1.2} sizes="(max-width: 768px) 45vw, 25vw" className="transition-transform duration-700 group-hover:scale-110" /></div>
           </Link>
         ))}
       </section>
@@ -85,8 +86,8 @@ export default function HomePage() {
       <section className="container grid gap-6 py-24 lg:grid-cols-12" aria-labelledby="saving-title">
         <div className="grid grid-cols-2 gap-4 lg:col-span-5" data-reveal="stagger">
           {saving.map((p) => (
-            <Link key={p.id} href={`/product/${p.slug}`} className="group relative overflow-hidden rounded-4xl p-4" style={{ background: p.tint }}>
-              <GarmentArt kind={p.kind} color={p.colors[0]} decorated={false} className="mx-auto h-36 w-28 transition-transform duration-500 group-hover:scale-110" />
+            <Link key={p.id} href={`/product/${p.slug}`} className="group relative overflow-hidden rounded-4xl p-3" style={{ background: p.tint }}>
+              <div className="aspect-[4/3] overflow-hidden rounded-3xl"><Photo img={productPhotos[p.slug]} w={400} ratio={0.75} sizes="(max-width: 1024px) 50vw, 20vw" className="transition-transform duration-500 group-hover:scale-110" /></div>
               <div className="mt-2 rounded-2xl bg-white p-3 text-ink">
                 <p className="text-[11px] font-bold text-[#E5382D]">Up to {Math.round((1 - p.price / p.oldPrice!) * 100)}% off</p>
                 <p className="line-clamp-1 text-sm font-medium">{p.name}</p>
@@ -95,13 +96,13 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-        <div className="relative flex min-h-[420px] flex-col items-center justify-center overflow-hidden rounded-5xl bg-[#2B2D42] p-10 text-center text-white lg:col-span-7" data-clip>
+        <div className="relative flex min-h-[420px] flex-col items-center justify-center isolate overflow-hidden rounded-5xl bg-[#2B2D42] p-10 text-center text-white lg:col-span-7" data-clip>
           {/* Rotating starburst badge */}
           <div className="absolute right-8 top-8 grid h-28 w-28 place-items-center">
             <svg viewBox="0 0 100 100" className="absolute inset-0 animate-spin-slow text-saffron"><path fill="currentColor" d="M50 0l7 15 16-6-1 17 17 2-10 14 13 11-16 6 6 16-17-1-2 17-14-10-11 13-6-16-16 6 1-17-17-2 10-14L0 50l16-6-6-16 17 1 2-17 14 10z" /></svg>
             <span className="relative font-display text-lg font-bold leading-none text-ink">50%<br /><span className="text-xs">Sale</span></span>
           </div>
-          <GarmentArt kind="dress" color="#9D0208" decorated={false} className="h-44 w-36 opacity-90" data-parallax="0.1" />
+          <Photo img={sitePhotos.saving} w={1000} ratio={0.6} className="absolute inset-0 -z-10 opacity-35" />
           <h2 id="saving-title" className="h-display mt-6 text-4xl md:text-5xl" data-split>Great saving on everyday essentials</h2>
           <p className="mt-3 opacity-80">Up to 60% off + free shipping on orders over $150</p>
           <Link href="/shop?sale=1" className="btn mt-8 bg-white text-ink hover:bg-saffron">See all deals</Link>

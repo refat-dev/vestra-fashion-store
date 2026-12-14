@@ -90,3 +90,51 @@ All product visuals come from `components/GarmentArt.tsx` (original SVG illustra
 
 ## Payments
 Checkout records orders as *pay on delivery*. To take card payments, create a Stripe Checkout Session inside `app/api/orders/route.ts` after the order is validated, and redirect to `session.url`.
+
+## Photography
+
+All photos are free images from [Unsplash](https://unsplash.com), used under the [Unsplash License](https://unsplash.com/license) and served from the Unsplash CDN in WebP/AVIF with responsive `srcset` and lazy loading. They are listed in `lib/images.ts`; replace the ids there to use your own photos.
+
+| Image | Photographer (Unsplash) | File |
+|---|---|---|
+| Model wearing a soft knit sweater | [@valnastudio](https://unsplash.com/@valnastudio) | [image](https://images.unsplash.com/photo-1574201635302-388dd92a4c3f) |
+| Woman in a yellow dress leaning on a wall | [@j_35mm](https://unsplash.com/@j_35mm) | [image](https://images.unsplash.com/photo-1551672449-3a6d9b0301da) |
+| Man modelling a denim jacket | [@isaaclramirez](https://unsplash.com/@isaaclramirez) | [image](https://images.unsplash.com/photo-1516257984-b1b4d707412e) |
+| Man in a white crew-neck tee | [@mediamodifier](https://unsplash.com/@mediamodifier) | [image](https://images.unsplash.com/photo-1622445275463-afa2ab738c34) |
+| Woman in a white top and green wide-leg trousers | [@lauraaoliveira](https://unsplash.com/@lauraaoliveira) | [image](https://images.unsplash.com/photo-1687825515654-23620796760c) |
+| Woman in a tank top and skirt | [@justbeingblythe](https://unsplash.com/@justbeingblythe) | [image](https://images.unsplash.com/photo-1792963762353-59077f89f51f) |
+| Man in a brown wool coat | [@chernus_tr](https://unsplash.com/@chernus_tr) | [image](https://images.unsplash.com/photo-1619603364904-c0498317e145) |
+| Man in a white linen shirt beside a plant | [@ricardoaaron](https://unsplash.com/@ricardoaaron) | [image](https://images.unsplash.com/photo-1627686011747-74adda3d2343) |
+| Young boy in a shirt and shorts | [@dottied77](https://unsplash.com/@dottied77) | [image](https://images.unsplash.com/photo-1778788732561-a6f28431a2bd) |
+| Boy in a purple crew-neck tee | [@sergano](https://unsplash.com/@sergano) | [image](https://images.unsplash.com/photo-1600630243164-8e5ce5eb291e) |
+| Woman in an elegant burgundy gown | [@nkuleesparx](https://unsplash.com/@nkuleesparx) | [image](https://images.unsplash.com/photo-1773574488220-569921a63d39) |
+| Person in a bomber jacket and cargo trousers | [@ad2525132598](https://unsplash.com/@ad2525132598) | [image](https://images.unsplash.com/photo-1652845008007-2a785735199c) |
+| Woman in a grey cardigan smiling outdoors | [@alexandermassph](https://unsplash.com/@alexandermassph) | [image](https://images.unsplash.com/photo-1782786980431-e0dcc25454c8) |
+| Child in a red winter coat in the snow | [@mattarnster](https://unsplash.com/@mattarnster) | [image](https://images.unsplash.com/photo-1662787271649-8843cc38454a) |
+| Woman in a red and black jacket on a city street | [@lhonkarwanhamasalih](https://unsplash.com/@lhonkarwanhamasalih) | [image](https://images.unsplash.com/photo-1772394412721-0d3375db9e24) |
+| Man in a white tee and chino shorts | [@b_atchison98](https://unsplash.com/@b_atchison98) | [image](https://images.unsplash.com/photo-1621496503717-095a410e1566) |
+| Man in a washed denim jacket | [@dascal](https://unsplash.com/@dascal) | [image](https://images.unsplash.com/photo-1555583743-991174c11425) |
+| Woman in an orange dress in a green field | [@anhthilam1](https://unsplash.com/@anhthilam1) | [image](https://images.unsplash.com/photo-1584898663362-e4cc56fd3c37) |
+| Cream fuzzy sweater on a hanger | [@yuliia_pak](https://unsplash.com/@yuliia_pak) | [image](https://images.unsplash.com/photo-1773747310674-b42a55d72003) |
+| Woman in a tan top and tailored trousers | [@enginakyurt](https://unsplash.com/@enginakyurt) | [image](https://images.unsplash.com/photo-1789110520319-9bbec0598773) |
+| Man in a trench coat walking down the street | [@glassesshop_9](https://unsplash.com/@glassesshop_9) | [image](https://images.unsplash.com/photo-1737508945707-ebdccee97cc5) |
+| Blue shirt drying on a clothes line | [@tonnnyj](https://unsplash.com/@tonnnyj) | [image](https://images.unsplash.com/photo-1713881842156-3d9ef36418cc) |
+| Woman in a flowing white dress | [@ling_hua](https://unsplash.com/@ling_hua) | [image](https://images.unsplash.com/photo-1607997637503-d4d8dee871e4) |
+| Woman in a tailored blazer and trousers | [@chyntiajuls](https://unsplash.com/@chyntiajuls) | [image](https://images.unsplash.com/photo-1613915617430-8ab0fd7c6baf) |
+| Two girls playing with a balloon | [@cirala_sky](https://unsplash.com/@cirala_sky) | [image](https://images.unsplash.com/photo-1516890896652-41ca1a35787c) |
+| Man in a white tee and black denim | [@brandomakesbranding](https://unsplash.com/@brandomakesbranding) | [image](https://images.unsplash.com/photo-1574180566232-aaad1b5b8450) |
+| Woman in an orange summer dress | [@brunxs](https://unsplash.com/@brunxs) | [image](https://images.unsplash.com/photo-1525631754403-7657f7eac71e) |
+| Coats hanging on a clothing rack | [@priscilladupreez](https://unsplash.com/@priscilladupreez) | [image](https://images.unsplash.com/photo-1604882767135-b41fac508fff) |
+| Clothing store interior with racks of apparel | [@lucabrndt](https://unsplash.com/@lucabrndt) | [image](https://images.unsplash.com/photo-1768758533474-5cd148638a98) |
+| Design studio with mannequins and sewing machines | [@arawark](https://unsplash.com/@arawark) | [image](https://images.unsplash.com/photo-1680835099030-9c7532f744f1) |
+| Woman holding a dried flower | [@aiony](https://unsplash.com/@aiony) | [image](https://images.unsplash.com/photo-1571513800374-df1bbe650e56) |
+| Clothes on wooden hangers | [@priscilladupreez](https://unsplash.com/@priscilladupreez) | [image](https://images.unsplash.com/photo-1490481651871-ab68de25d43d) |
+| Hands holding folded knitted textiles | [@danielcgold](https://unsplash.com/@danielcgold) | [image](https://images.unsplash.com/photo-1517677208171-0bc6725a3e60) |
+| Woman in a white tee and wide-leg trousers | [@enginakyurt](https://unsplash.com/@enginakyurt) | [image](https://images.unsplash.com/photo-1789111161072-766f7c6284cc) |
+| Close-up of a sewing machine foot with thread | Unsplash contributor | [image](https://images.unsplash.com/photo-1497997092403-f091fcf5b6c4) |
+| Boy playing on a swing | [@anniespratt](https://unsplash.com/@anniespratt) | [image](https://images.unsplash.com/photo-1519226135464-df5a9dbcd2a5) |
+| Woman in a sparkly gown at a restaurant | [@fotografiaeditorial](https://unsplash.com/@fotografiaeditorial) | [image](https://images.unsplash.com/photo-1765229281761-3d51c3c7a8fe) |
+| Portrait of Maya Okafor | [@wocintechchat](https://unsplash.com/@wocintechchat) | [image](https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e) |
+| Portrait of Leo Brandt | [@juricakoletic](https://unsplash.com/@juricakoletic) | [image](https://images.unsplash.com/photo-1500648767791-00dcc994a43e) |
+| Portrait of Sana Iqbal | [@spoelee4](https://unsplash.com/@spoelee4) | [image](https://images.unsplash.com/photo-1701096374092-bb70915fdc5c) |
+| Portrait of Theo Marchetti | [@miracletwentyone](https://unsplash.com/@miracletwentyone) | [image](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d) |

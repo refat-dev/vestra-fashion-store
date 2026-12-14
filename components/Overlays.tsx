@@ -8,8 +8,9 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShop } from "./ShopProvider";
 import NewsletterForm from "./NewsletterForm";
-import GarmentArt from "./GarmentArt";
 import { IconArrow, IconClose } from "./Icons";
+import Photo from "./Photo";
+import { sitePhotos } from "@/lib/images";
 
 export default function Overlays() {
   const { toast } = useShop();
@@ -57,8 +58,8 @@ export default function Overlays() {
         <div className="fixed inset-0 z-[85] grid place-items-center p-4" role="dialog" aria-modal="true" aria-labelledby="nl-title">
           <div className="absolute inset-0 animate-[fadeIn_.4s_both] bg-ink/50" onClick={close} />
           <div className="relative grid w-full max-w-3xl animate-[modalIn_.6s_cubic-bezier(.2,.8,.2,1)_both] overflow-hidden rounded-4xl bg-white shadow-2xl md:grid-cols-2 dark:bg-[#1d1b19]">
-            <div className="hidden place-items-center bg-blush md:grid">
-              <GarmentArt kind="dress" color="#E76F51" tint="#FFC21A" className="h-80 w-64" />
+            <div className="relative hidden min-h-[380px] bg-blush md:block">
+              <Photo img={sitePhotos.newsletter} w={500} ratio={1.3} sizes="380px" className="absolute inset-0" />
             </div>
             <div className="p-8 md:p-10">
               <button onClick={close} className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition hover:rotate-90" aria-label="Close newsletter popup"><IconClose /></button>

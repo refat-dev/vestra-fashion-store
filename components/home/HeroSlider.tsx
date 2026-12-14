@@ -13,10 +13,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { products, money } from "@/lib/catalog";
-import GarmentArt from "../GarmentArt";
 import Magnetic from "../motion/Magnetic";
 import { useShop } from "../ShopProvider";
 import { IconArrow } from "../Icons";
+import Photo from "../Photo";
+import { productPhotos } from "@/lib/images";
 
 const slides = [
   { product: products[0], label: "Winter", headline: "Lilac Cloud Knit Sweater." },
@@ -110,7 +111,7 @@ export default function HeroSlider() {
               {/* Soft decorative rings */}
               <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/30" />
               <div className="absolute -bottom-10 right-8 h-40 w-40 rounded-full bg-white/25" />
-              <GarmentArt kind={s.product.kind} color={s.product.colors[0]} tint="#FFC21A" title={s.product.name} className="hs-art absolute inset-[8%]" />
+              <Photo img={productPhotos[s.product.slug]} w={700} ratio={1.25} priority sizes="(max-width: 1024px) 90vw, 520px" className="hs-art absolute inset-0" />
             </div>
             {/* Peek of the next slide with vertical label */}
             <button onClick={() => go(1)} className="hs-peek relative hidden w-36 shrink-0 overflow-hidden rounded-l-5xl md:block" style={{ background: next.product.tint }} aria-label={`Next: ${next.product.name}`}>

@@ -8,11 +8,12 @@ import { useState } from "react";
 import Link from "next/link";
 import type { Product } from "@/lib/catalog";
 import { money } from "@/lib/catalog";
-import GarmentArt from "@/components/GarmentArt";
 import { useShop } from "@/components/ShopProvider";
 import { QtyStepper } from "@/components/Drawers";
 import Magnetic from "@/components/motion/Magnetic";
 import { IconHeart, IconStar, IconTruck, IconReturn } from "@/components/Icons";
+import Photo from "@/components/Photo";
+import { productPhotos } from "@/lib/images";
 
 export default function ProductDetail({ product: p }: { product: Product }) {
   const { addToCart, toggleWish, wishlist } = useShop();
@@ -27,9 +28,9 @@ export default function ProductDetail({ product: p }: { product: Product }) {
 
   // Three "views" of the garment: front, rotated detail, close-up
   const views = [
-    { rot: 0, scale: 1 },
-    { rot: -12, scale: 1.08 },
-    { rot: 0, scale: 1.7 },
+    { pos: "50% 50%", scale: 1 },   // full look
+    { pos: "50% 20%", scale: 1.35 }, // upper detail
+    { pos: "50% 75%", scale: 1.6 },  // fabric close-up
   ];
 
   const add = () => {
@@ -51,10 +52,11 @@ export default function ProductDetail({ product: p }: { product: Product }) {
           }}
         >
           <div className="group absolute inset-0">
-            <GarmentArt
-              kind={p.kind} color={color} tint="#ffffff" title={`${p.name} in selected colour`}
-              className="absolute inset-[8%] transition-transform duration-700 ease-out group-hover:!scale-[1.6]"
-              style={{ transform: `rotate(${views[view].rot}deg) scale(${views[view].scale})`, transformOrigin: origin }}
+            {/* Photo zooms toward the pointer on hover; the three "views" are different crops */}
+            <Photo
+              img={productPhotos[p.slug]} w={900} ratio={1.25} priority sizes="(max-width: 1024px) 100vw, 50vw"
+              className="transition-transform duration-700 ease-out group-hover:!scale-[1.6]"
+              style={{ transform: `scale(${views[view].scale})`, transformOrigin: origin, objectPosition: views[view].pos }}
             />
           </div>
           {p.badge && <span className="absolute left-5 top-5 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase text-ink">{p.badge}</span>}
@@ -63,7 +65,7 @@ export default function ProductDetail({ product: p }: { product: Product }) {
           {views.map((v, k) => (
             <button key={k} role="tab" aria-selected={view === k} aria-label={`View ${k + 1}`} onClick={() => setView(k)}
               className={`relative aspect-square overflow-hidden rounded-3xl border-2 transition ${view === k ? "border-ink dark:border-saffron" : "border-transparent opacity-70 hover:opacity-100"}`} style={{ background: p.tint }}>
-              <GarmentArt kind={p.kind} color={color} decorated={false} className="absolute inset-[12%]" style={{ transform: `rotate(${v.rot}deg) scale(${v.scale})` }} />
+              <Photo img={productPhotos[p.slug]} w={300} ratio={1} sizes="150px" style={{ transform: `scale(${v.scale})`, objectPosition: v.pos }} />
             </button>
           ))}
         </div>

@@ -9,8 +9,9 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import GarmentArt from "../GarmentArt";
 import type { GarmentKind } from "@/lib/catalog";
+import Photo from "../Photo";
+import { categoryPhotos } from "@/lib/images";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -56,7 +57,7 @@ export default function CategoryTrack() {
         </div>
         {cats.map((c) => (
           <Link key={c.name} href={c.href} className="ct-card group relative block aspect-[3/4] w-[70vw] shrink-0 snap-start overflow-hidden rounded-5xl sm:w-[340px]" style={{ background: c.tint }}>
-            <GarmentArt kind={c.kind} color={c.color} decorated={false} className="absolute inset-[10%] transition-transform duration-700 group-hover:scale-110" />
+            <Photo img={categoryPhotos[c.name]} w={500} ratio={1.33} sizes="340px" className="absolute inset-0 transition-transform duration-700 group-hover:scale-110" />
             <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full bg-white px-5 py-3 text-ink">
               <span className="font-display font-bold">{c.name}</span>
               <span className="text-xs opacity-60">{c.count} styles</span>

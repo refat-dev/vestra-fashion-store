@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReadingProgress from "@/components/ReadingProgress";
 import { posts, formatDate } from "@/lib/content";
+import Photo from "@/components/Photo";
+import { postPhotos } from "@/lib/images";
 
 export function generateStaticParams() { return posts.map((p) => ({ slug: p.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
@@ -23,7 +25,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
         <h1 className="h-display mt-6 text-4xl md:text-6xl" data-split>{post.title}</h1>
         <p className="mt-5 opacity-60">{formatDate(post.date)} · {post.readMins} min read</p>
       </header>
-      <div data-clip className="container mt-12 aspect-[21/9] max-w-6xl rounded-5xl" style={{ background: post.tint }} />
+      <div data-clip className="container mt-12 max-w-6xl"><div className="aspect-[21/9] overflow-hidden rounded-5xl" style={{ background: post.tint }}><Photo img={postPhotos[post.slug]} w={1400} ratio={0.43} priority sizes="(max-width: 1200px) 100vw, 1150px" /></div></div>
       <div className="container max-w-2xl py-14 text-lg leading-relaxed">
         <p className="text-xl font-medium">{post.excerpt}</p>
         {post.body.map((para, k) => para.startsWith("## ")

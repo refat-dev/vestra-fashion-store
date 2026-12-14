@@ -9,9 +9,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FREE_SHIPPING, useShop } from "./ShopProvider";
 import { products, money } from "@/lib/catalog";
-import GarmentArt from "./GarmentArt";
 import { IconClose, IconMinus, IconPlus, IconSearch } from "./Icons";
 import { NAV } from "./Header";
+import Photo from "./Photo";
+import { productPhotos } from "@/lib/images";
 
 export default function Drawers() {
   const { drawer, setDrawer } = useShop();
@@ -89,8 +90,8 @@ function CartPanel() {
         )}
         {lines.map((l) => (
           <li key={l.key} className="flex gap-4">
-            <Link href={`/product/${l.product.slug}`} className="grid h-24 w-20 shrink-0 place-items-center rounded-2xl" style={{ background: l.product.tint }}>
-              <GarmentArt kind={l.product.kind} color={l.color} decorated={false} className="h-20 w-16" />
+            <Link href={`/product/${l.product.slug}`} className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl" style={{ background: l.product.tint }}>
+              <Photo img={productPhotos[l.product.slug]} w={160} ratio={1.2} sizes="80px" />
             </Link>
             <div className="min-w-0 flex-1">
               <Link href={`/product/${l.product.slug}`} className="line-clamp-1 font-medium hover:underline">{l.product.name}</Link>
@@ -152,8 +153,8 @@ function SearchPanel() {
         {results.map((p) => (
           <li key={p.id}>
             <Link href={`/product/${p.slug}`} className="group flex items-center gap-3 rounded-2xl p-2 transition hover:bg-white dark:hover:bg-white/5">
-              <span className="grid h-16 w-14 shrink-0 place-items-center rounded-xl" style={{ background: p.tint }}>
-                <GarmentArt kind={p.kind} color={p.colors[0]} decorated={false} className="h-14 w-12 transition-transform duration-500 group-hover:scale-110" />
+              <span className="h-16 w-14 shrink-0 overflow-hidden rounded-xl" style={{ background: p.tint }}>
+                <Photo img={productPhotos[p.slug]} w={120} ratio={1.15} sizes="56px" className="transition-transform duration-500 group-hover:scale-110" />
               </span>
               <span className="text-sm"><span className="line-clamp-1 font-medium">{p.name}</span><span className="opacity-60">{money(p.price)}</span></span>
             </Link>

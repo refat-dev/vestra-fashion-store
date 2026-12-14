@@ -2,10 +2,11 @@
 /** Full shopping-bag page with editable lines and an order summary. */
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import GarmentArt from "@/components/GarmentArt";
 import { QtyStepper } from "@/components/Drawers";
 import { FREE_SHIPPING, shippingCost, useShop } from "@/components/ShopProvider";
 import { money } from "@/lib/catalog";
+import Photo from "@/components/Photo";
+import { productPhotos } from "@/lib/images";
 
 export default function CartPage() {
   const { lines, subtotal, updateQty, removeLine, ready } = useShop();
@@ -35,8 +36,8 @@ export default function CartPage() {
                     <tr key={l.key} className="border-b border-line dark:border-white/10">
                       <td className="py-5">
                         <div className="flex items-center gap-4">
-                          <span className="grid h-24 w-20 shrink-0 place-items-center rounded-2xl" style={{ background: l.product.tint }}>
-                            <GarmentArt kind={l.product.kind} color={l.color} decorated={false} className="h-20 w-16" />
+                          <span className="h-24 w-20 shrink-0 overflow-hidden rounded-2xl" style={{ background: l.product.tint }}>
+                            <Photo img={productPhotos[l.product.slug]} w={160} ratio={1.2} sizes="80px" />
                           </span>
                           <div>
                             <Link href={`/product/${l.product.slug}`} className="font-medium hover:underline">{l.product.name}</Link>

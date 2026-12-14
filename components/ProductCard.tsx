@@ -9,9 +9,10 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import type { Product } from "@/lib/catalog";
 import { money } from "@/lib/catalog";
-import GarmentArt from "./GarmentArt";
 import { useShop } from "./ShopProvider";
 import { IconBag, IconHeart } from "./Icons";
+import Photo from "./Photo";
+import { productPhotos } from "@/lib/images";
 
 export default function ProductCard({ product: p, priority }: { product: Product; priority?: boolean }) {
   const { addToCart, toggleWish, wishlist } = useShop();
@@ -38,8 +39,8 @@ export default function ProductCard({ product: p, priority }: { product: Product
         className="relative aspect-[4/5] overflow-hidden rounded-4xl transition-transform duration-300 ease-out"
         style={{ background: p.tint }}
       >
-        <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0 grid place-items-center p-6">
-          <GarmentArt kind={p.kind} color={color} tint="#ffffff" title={p.name} className="h-[85%] w-[85%] transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:-translate-y-2 group-hover:rotate-[-3deg] group-hover:scale-105" />
+        <Link href={`/product/${p.slug}`} aria-label={p.name} className="absolute inset-0">
+          <Photo img={productPhotos[p.slug]} w={600} ratio={1.25} sizes="(max-width: 768px) 50vw, 25vw" priority={priority} className="transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-105" />
         </Link>
         {(p.badge || p.oldPrice) && (
           <span className="absolute left-4 top-4 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase text-ink">
