@@ -2,12 +2,13 @@
   "name": "vestra-fashion-store",
   "version": "1.0.0",
   "private": true,
-  "description": "Vestra — Pixio-inspired fashion eCommerce built with Next.js, Tailwind, GSAP and Lenis.",
+  "description": "Vestra \u2014 Pixio-inspired fashion eCommerce built with Next.js, Tailwind, GSAP and Lenis.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:pages": "node scripts/next-pages-build.mjs /vestra-fashion-store"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.0.0",

@@ -49,12 +49,12 @@ export default function CheckoutPage() {
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ customer: data, shipping: method, items: lines.map((l) => ({ productId: l.productId, qty: l.qty, size: l.size, color: l.color })) }),
+        body: JSON.stringify({ customer: data, shipping: method, items: lines.map((l) => ({ productId: l.productId, qty: l.qty, size: l.size, color: l.color, name: l.product.name, price: l.product.price })), shippingCost: ship }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Could not place order");
       clearCart();
-      router.push(`/order/${json.order.id}?email=${encodeURIComponent(data.email)}`);
+      router.push(`/order?id=${json.order.id}&email=${encodeURIComponent(data.email)}`);
     } catch (err) {
       setStatus("error");
       setServerError(err instanceof Error ? err.message : "Network error — please try again.");

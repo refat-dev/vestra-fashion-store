@@ -1,4 +1,21 @@
-# Vestra — Fashion Store (Website 01 · Pixio-inspired)
+# Vestra — Fashion Store (Pixio-inspired)
+
+> **Live demo:** https://refat-dev.github.io/vestra-fashion-store/  
+> **Repository:** https://github.com/refat-dev/vestra-fashion-store
+
+## GitHub Pages deployment
+
+The live demo is a static build published from the `gh-pages` branch:
+
+```bash
+npm install
+npm run build:pages   # static build for https://refat-dev.github.io/vestra-fashion-store/
+```
+
+`build:pages` builds the site under the `/vestra-fashion-store/` base path and runs `scripts/gh-pages.mjs`, which prefixes the base path and adds `scripts/gh-shim.js`.
+
+GitHub Pages can't run server code, so on the live demo the shim handles the `/api/*` calls in the browser. Forms, validation and the other flows still work, but the data is saved in your browser's localStorage, and every message says "(Demo mode: saved in your browser.)". To store real submissions on a server, deploy the normal Node build (`npm run build` + `npm start`), as described below.
+
 
 A complete, production-ready fashion eCommerce site. The layout and section structure follow the **Pixio** reference template; the brand, copy, artwork and code are all original.
 

@@ -1,15 +1,20 @@
-/** Journal index with category filter (via ?category) and featured post. */
-import type { Metadata } from "next";
+"use client";
+/** Journal index with category filter (?category=) — client-side so it also works on static hosting. */
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import NewsletterForm from "@/components/NewsletterForm";
 import { posts, formatDate } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Journal", description: "Style guides, care tips and stories from the Vestra studio." };
 
-export default function BlogPage({ searchParams }: { searchParams: { category?: string } }) {
+export default function BlogPage() {
+  return <Suspense fallback={null}><BlogIndex /></Suspense>;
+}
+
+function BlogIndex() {
   const cats = Array.from(new Set(posts.map((p) => p.category)));
-  const active = searchParams.category;
+  const active = useSearchParams().get("category") ?? undefined;
   const list = active ? posts.filter((p) => p.category === active) : posts;
   const [featured, ...rest] = list;
   return (
